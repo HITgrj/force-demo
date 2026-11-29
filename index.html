@@ -1,5 +1,36 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>高中物理 · 动态受力分析</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#172b40;font:16px/1.65 system-ui,-apple-system,'Microsoft YaHei',sans-serif}main{max-width:760px;margin:auto;padding:18px 14px 40px}section{background:white;border:1px solid #dce5ed;border-radius:16px;padding:16px;margin:14px 0}h1{font-size:25px;line-height:1.35;margin:8px 0}h2{font-size:18px;margin:0 0 10px}p{margin:8px 0}.sub,small{color:#586b7d}svg{width:100%;height:auto;display:block}input[type=range]{width:100%;accent-color:#2563eb; height:32px;touch-action:pan-y}.row{display:flex;justify-content:space-between;gap:8px;align-items:center}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.metric{background:#f5f8fc;border-radius:10px;padding:10px}.metric b{display:block;font-size:23px;font-variant-numeric:tabular-nums}.blue{color:#2563eb}.green{color:#15803d}.orange{color:#b45309}.purple{color:#7c3aed}button{font:inherit;border:1px solid #c9d6e5;background:white;border-radius:9px;padding:7px 15px;color:#244a77;cursor:pointer}button.primary{background:#2563eb;color:white;border-color:#2563eb}details{margin-top:10px}summary{cursor:pointer;font-weight:600}.formula{background:#f5f8fc;padding:10px;border-radius:8px;font-family:system-ui;overflow-wrap:anywhere}.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px}footer{font-size:12px;color:#64748b}svg text{font-family:system-ui,sans-serif} h3{font-size:16px;line-height:1.5;margin:18px 0 6px} </style></head><body><main><small>高中物理 / 共点力平衡</small><h1>轻绳牵引中的动态受力分析</h1><section aria-labelledby="problem-heading">
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#172b40;font:16px/1.65 system-ui,-apple-system,'Microsoft YaHei',sans-serif}main{max-width:760px;margin:auto;padding:18px 14px 40px}section{background:white;border:1px solid #dce5ed;border-radius:16px;padding:16px;margin:14px 0}h1{font-size:25px;line-height:1.35;margin:8px 0}h2{font-size:18px;margin:0 0 10px}p{margin:8px 0}.sub,small{color:#586b7d}svg{width:100%;height:auto;display:block}input[type=range]{width:100%;accent-color:#2563eb; height:32px;touch-action:pan-y}.row{display:flex;justify-content:space-between;gap:8px;align-items:center}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.metric{background:#f5f8fc;border-radius:10px;padding:10px}.metric b{display:block;font-size:23px;font-variant-numeric:tabular-nums}.blue{color:#2563eb}.green{color:#15803d}.orange{color:#b45309}.purple{color:#7c3aed}button{font:inherit;border:1px solid #c9d6e5;background:white;border-radius:9px;padding:7px 15px;color:#244a77;cursor:pointer}button.primary{background:#2563eb;color:white;border-color:#2563eb}details{margin-top:10px}summary{cursor:pointer;font-weight:600}.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px}footer{font-size:12px;color:#64748b}svg text{font-family:system-ui,sans-serif} h3{font-size:16px;line-height:1.5;margin:18px 0 6px} 
+/* Worked equations are typeset locally so the page remains a single HTML file. */
+.solution h3{margin:24px 0 8px}
+.math-sheet{
+  margin:12px 0 16px;padding:12px 14px;background:#fffcf2;
+  border:1px solid #e9ddbd;border-left:3px solid #d8a851;border-radius:10px;
+  color:#253b56;font:clamp(18px,4.8vw,25px)/1.35 'Cambria Math',Cambria,'Times New Roman',serif;
+  overflow-wrap:anywhere;
+}
+.math-align{
+  display:grid;grid-template-columns:max-content max-content minmax(0,1fr);
+  align-items:center;column-gap:.33em;row-gap:.26em;margin:0;
+}
+.math-row{display:contents}
+.math-left{text-align:right}
+.math-equals{color:#566884}
+.math-sheet i{font-style:italic}
+.math-sheet sub,.math-sheet sup{font-size:.65em;line-height:0}
+.math-frac{
+  display:inline-grid;vertical-align:middle;grid-template-rows:auto auto;
+  margin:0 .09em;text-align:center;line-height:1.05;white-space:nowrap;
+}
+.math-frac>span{padding:.06em .16em}
+.math-frac>span+span{border-top:1px solid currentColor;padding-top:.11em}
+.math-radical{display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap}
+.math-radical>span:first-child{font-size:1.57em;line-height:1}
+.math-radical>span+span{border-top:1px solid currentColor;padding:.12em .16em .06em .06em}
+.math-result{font-weight:700;background:linear-gradient(transparent 70%,#f3dda1 70% 96%,transparent 96%)}
+.math-pair+.math-pair{margin-top:.45em;padding-top:.45em;border-top:1px solid #e9ddbd}
+@media(max-width:380px){.math-sheet{padding:10px 9px}.math-align{column-gap:.25em}}
+
+</style></head><body><main><small>高中物理 / 共点力平衡</small><h1>轻绳牵引中的动态受力分析</h1><section aria-labelledby="problem-heading">
   <h2 id="problem-heading">题目条件</h2>
   <p>倾角为 30° 的斜面体 C 放在水平地面上。质量为 2<i>m</i> 的物块 A 和质量为 <i>m</i> 的小球 B 用轻绳相连，绳经过斜面顶端的光滑定滑轮 O，A 一侧的绳与斜面平行。</p>
   <p>对小球 B 施加外力 <i>F</i>。开始时 <i>F</i> 水平向右，随后缓慢抬高 B，直到 OB 水平。整个过程中，<i>F</i> 与绳对 B 的拉力始终成 120°，物块 A 和斜面体 C 保持静止。</p>
@@ -9,32 +40,70 @@
 <section><h2>01 · 运动过程</h2><svg viewBox="0 0 360 210" role="img" aria-label="斜面、滑轮、物块和小球运动示意图"><defs><marker id="garr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#15803d"/></marker></defs><path d="M15 181H345" stroke="#64748b" stroke-width="2"/><path d="M24 180L198 79V180Z" fill="#e8eef5" stroke="#64748b"/><text x="125" y="155" fill="#475569">C</text><path d="M57 180 A33 33 0 0 0 53 164" fill="none" stroke="#64748b"/><text x="61" y="173" font-size="12">30°</text><g transform="translate(105 120) rotate(-30)"><rect x="-19" y="-16" width="38" height="25" rx="3" fill="#f4c47c" stroke="#9b692b"/><text x="0" y="1" text-anchor="middle" font-size="14">A</text></g><path d="M120 108L198 63" stroke="#334155" stroke-width="2"/><path id="rope" stroke="#334155" stroke-width="2"/><circle cx="198" cy="72" r="8" fill="white" stroke="#334155" stroke-width="2"/><text x="189" y="55" font-size="13">O</text><path id="forceScene" stroke="#15803d" stroke-width="2.5" marker-end="url(#garr)"/><circle id="ball" r="8" fill="#e9ae65" stroke="#945d24"/><text id="ballLabel" font-size="13">B</text><text id="forceLabel" fill="#15803d" font-weight="bold">F</text></svg><div class="row"><b id="angle">α = 60°</b><b id="beta">β = 0°</b></div><input id="slider" type="range" min="0" max="60" step="1" value="0" aria-label="小球抬升角度"><div class="row"><small>初始位置</small><small>OB 水平</small></div><div class="row" style="justify-content:flex-start;margin-top:10px"><button class="primary" id="play">自动演示</button><button id="reset">重置</button></div></section>
 <section><h2>02 · 小球 B 受力图</h2><svg viewBox="0 0 360 260" role="img" aria-label="小球受力矢量图"><defs><marker id="bt" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#2563eb"/></marker><marker id="bf" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#15803d"/></marker><marker id="bg" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#dc2626"/></marker></defs><path d="M20 135H340" stroke="#94a3b8" stroke-dasharray="5 5"/><path id="arc" fill="none" stroke="#64748b"/><text id="arcLabel" font-size="13" text-anchor="middle">120°</text><path id="tv" stroke="#2563eb" stroke-width="3" marker-end="url(#bt)"/><path id="fv" stroke="#15803d" stroke-width="3" marker-end="url(#bf)"/><path d="M180 135V235" stroke="#dc2626" stroke-width="3" marker-end="url(#bg)"/><text x="192" y="234" fill="#dc2626">mg</text><text id="tl" fill="#2563eb" font-weight="bold">T</text><text id="fl" fill="#15803d" font-weight="bold">F</text><circle cx="180" cy="135" r="6" fill="#e9ae65" stroke="#945d24"/></svg><div class="metrics"><div class="metric green">外力 F<b id="F"></b></div><div class="metric blue">绳张力 T<b id="T"></b></div><div class="metric orange">物块 A 摩擦力<b id="A"></b><small id="direction"></small></div><div class="metric purple">地面摩擦力<b id="C"></b><small>方向：水平向左</small></div></div><small>力的数值均以 mg 为单位；矢量长度按同一比例绘制。</small></section>
 <section><h2>03 · 四个力的变化曲线</h2><div class="legend"><span class="green">● 外力 F</span><span class="blue">● 张力 T</span><span class="orange">● A 的摩擦力大小</span><span class="purple">● 地面摩擦力</span></div><svg id="chart" viewBox="0 0 360 245" role="img" aria-label="各力随抬升角度变化的曲线"></svg><small>横坐标为外力与水平面的夹角 β；竖坐标为力的大小 / mg。</small></section>
-<section aria-labelledby="solution-heading">
+<section class="solution" aria-labelledby="solution-heading">
   <h2 id="solution-heading">完整解题过程</h2>
-  <h3>1. 确定两个角之间的关系</h3>
-  <p>小球缓慢抬升，每个位置都可近似按受力平衡处理。设 α 为从 B 指向 O 的绳段与水平向左方向的夹角，β 为外力 <i>F</i> 与水平向右方向的夹角。小球上方从水平向左转到水平向右，依次经过 α、120° 和 β，三段角相加为 180°，因此 α + 120° + β = 180°，即 <strong>α + β = 60°</strong>。B 抬升到 OB 水平时，α 从 60° 减到 0°，β 从 0° 增到 60°。</p>
+
+  <h3>1. 先找出 α 和 β 的关系</h3>
+  <p>小球缓慢抬升，每个位置都可近似按受力平衡处理。记张力与水平向左的夹角为 α，外力与水平向右的夹角为 β。从小球处的水平向左方向，经张力 <i>T</i>、外力 <i>F</i> 转到水平向右，三个相邻角加起来是 180°。</p>
+  <div class="math-sheet">
+    <div class="math-align math-pair">
+      <div class="math-row"><span class="math-left">α + 120° + β</span><span class="math-equals">=</span><span>180°</span></div>
+      <div class="math-row"><span class="math-left">α + β</span><span class="math-equals">=</span><span><strong class="math-result">60°</strong></span></div>
+    </div>
+  </div>
+  <p>开始时 <i>F</i> 水平向右，所以 β = 0°。最后 OB 水平，所以 α = 0°。因此抬升时 α 从 60° 减到 0°，β 从 0° 增到 60°。</p>
 
   <h3>2. 对小球 B 列平衡方程</h3>
-  <p>B 受到向右上方的外力 <i>F</i>、沿绳指向 O 的张力 <i>T</i> 和竖直向下的重力 <i>mg</i>。水平方向的两个分力相等，竖直向上的两个分力之和等于重力。</p>
-  <div class="formula"><i>F</i> cos β = <i>T</i> cos α<br>
-    <i>F</i> sin β + <i>T</i> sin α = <i>mg</i></div>
-  <p>由第一式得 <i>T</i> = <i>F</i> cos β / cos α，代入第二式并乘以 cos α，得到 <i>F</i> sin(α + β) = <i>mg</i> cos α。再用第一式求 <i>T</i>，并代入 sin 60° = √3 / 2。</p>
-  <div class="formula"><i>F</i> = (2<i>mg</i> / √3) cos α<br>
-    <i>T</i> = (2<i>mg</i> / √3) cos β</div>
-  <p>α 逐渐减小，cos α 逐渐增大，所以 <strong><i>F</i> 逐渐增大</strong>。β 逐渐增大，cos β 逐渐减小，所以 <strong><i>T</i> 逐渐减小</strong>。</p>
+  <p>小球的重力竖直向下，张力沿绳指向 O。先把 <i>F</i> 和 <i>T</i> 分解到水平、竖直两个方向。</p>
+  <div class="math-sheet">
+    <div class="math-align math-pair">
+      <div class="math-row"><span class="math-left"><i>F</i> cos β</span><span class="math-equals">=</span><span><i>T</i> cos α</span></div>
+      <div class="math-row"><span class="math-left"><i>F</i> sin β + <i>T</i> sin α</span><span class="math-equals">=</span><span><i>mg</i></span></div>
+    </div>
+  </div>
+  <p>从水平式解出 <i>T</i>，代入竖直式。两边乘以 cos α，左边用两角和的正弦公式合并。</p>
+  <div class="math-sheet">
+    <div class="math-align math-pair">
+      <div class="math-row"><span class="math-left"><i>T</i></span><span class="math-equals">=</span><span><span class="math-frac"><span><i>F</i> cos β</span><span>cos α</span></span></span></div>
+    </div>
+    <div class="math-align math-pair">
+      <div class="math-row"><span class="math-left"><i>F</i> sin(α + β)</span><span class="math-equals">=</span><span><i>mg</i> cos α</span></div>
+    </div>
+  </div>
+  <p>代入 α + β = 60°，求出 <i>F</i>，再用水平式求 <i>T</i>。</p>
+  <div class="math-sheet">
+    <div class="math-align math-pair">
+      <div class="math-row"><span class="math-left"><i>F</i></span><span class="math-equals">=</span><span><strong class="math-result"><span class="math-frac"><span>2<i>mg</i></span><span>√3</span></span> cos α</strong></span></div>
+      <div class="math-row"><span class="math-left"><i>T</i></span><span class="math-equals">=</span><span><strong class="math-result"><span class="math-frac"><span>2<i>mg</i></span><span>√3</span></span> cos β</strong></span></div>
+    </div>
+  </div>
+  <p>α 逐渐减小，所以 cos α 增大，<strong><i>F</i> 逐渐增大</strong>。β 逐渐增大，所以 cos β 减小，<strong><i>T</i> 逐渐减小</strong>。</p>
 
   <h3>3. 对物块 A 求静摩擦力</h3>
-  <p>轻绳经过光滑滑轮，两侧张力大小相同。取沿斜面向上为正方向，记 A 所受静摩擦力的有符号分量为 <i>f</i><sub>A</sub>。沿斜面向上的张力为 <i>T</i>，重力沿斜面向下的分量为 2<i>mg</i> sin 30° = <i>mg</i>。</p>
-  <div class="formula"><i>T</i> + <i>f</i><sub>A</sub> − <i>mg</i> = 0<br>
-    <i>f</i><sub>A</sub> = <i>mg</i> − <i>T</i></div>
-  <p>β 小于 30° 时，<i>T</i> 大于 <i>mg</i>，静摩擦力沿斜面向下，大小随 <i>T</i> 减小而减小。β = 30° 时，<i>T</i> = <i>mg</i>，静摩擦力为零。β 大于 30° 时，<i>T</i> 小于 <i>mg</i>，静摩擦力改为沿斜面向上，大小随 <i>T</i> 减小而增大。</p>
+  <p>轻绳经过光滑滑轮，两侧张力大小相同。取沿斜面向上为正，把 A 所受静摩擦力的有符号分量记作 <i>f</i><sub>A</sub>。张力向上，重力沿斜面向下的分量为 2<i>mg</i> sin 30°，等于 <i>mg</i>。</p>
+  <div class="math-sheet">
+    <div class="math-align math-pair">
+      <div class="math-row"><span class="math-left"><i>T</i> + <i>f</i><sub>A</sub> − <i>mg</i></span><span class="math-equals">=</span><span>0</span></div>
+      <div class="math-row"><span class="math-left"><i>f</i><sub>A</sub></span><span class="math-equals">=</span><span><strong class="math-result"><i>mg</i> − <i>T</i></strong></span></div>
+    </div>
+  </div>
+  <p>β 小于 30° 时，张力大于 <i>mg</i>，静摩擦力沿斜面向下，大小逐渐减小。β = 30° 时，张力等于 <i>mg</i>，静摩擦力为零。β 大于 30° 后，张力小于 <i>mg</i>，静摩擦力改为沿斜面向上，大小逐渐增大。</p>
 
   <h3>4. 对整体求地面的静摩擦力</h3>
-  <p>把 A、B、C、轻绳和滑轮看成整体。绳的拉力和各物体间的接触力都是内力。外力 <i>F</i> 的水平分量始终向右，地面对 C 的静摩擦力始终向左，与它平衡。</p>
-  <div class="formula">|<i>f</i><sub>C</sub>| = <i>F</i> cos β<br>
-    = (2<i>mg</i> / √3) cos(60° − β) cos β<br>
-    = (<i>mg</i> / √3) [cos 60° + cos(60° − 2β)]</div>
-  <p>β 从 0° 增到 60° 时，60° − 2β 从 60° 经 0° 变到 −60°，余弦值先增大后减小。因此，<strong>地面静摩擦力先增大后减小</strong>，在 β = 30° 时达到最大值 <strong>√3<i>mg</i> / 2</strong>。</p>
+  <p>把 A、B、C、轻绳和滑轮看成整体。外力 <i>F</i> 的水平分量始终向右，地面对 C 的静摩擦力始终向左，大小和它相等。</p>
+  <div class="math-sheet">
+    <div class="math-align math-pair">
+      <div class="math-row"><span class="math-left">|<i>f</i><sub>C</sub>|</span><span class="math-equals">=</span><span><i>F</i> cos β</span></div>
+      <div class="math-row"><span class="math-left"></span><span class="math-equals">=</span><span><span class="math-frac"><span>2<i>mg</i></span><span>√3</span></span> cos(60° − β) cos β</span></div>
+      <div class="math-row"><span class="math-left"></span><span class="math-equals">=</span><span><span class="math-frac"><span><i>mg</i></span><span>√3</span></span> [cos 60° + cos(60° − 2β)]</span></div>
+    </div>
+  </div>
+  <p>最后一步用到了积化和差公式。β 从 0° 增到 60°，角度 60° − 2β 从 60° 经 0° 变到 −60°，余弦值先增大后减小。所以地面静摩擦力先增大后减小，在 β = 30° 时达到最大值。</p>
+  <div class="math-sheet">
+    <div class="math-align math-pair">
+      <div class="math-row"><span class="math-left">|<i>f</i><sub>C</sub>|<sub>最大</sub></span><span class="math-equals">=</span><span><strong class="math-result"><span class="math-frac"><span>√3 <i>mg</i></span><span>2</span></span></strong></span></div>
+    </div>
+  </div>
   <p><strong>原题答案为 D。</strong></p>
 </section><footer>教学演示 · 无需登录 · 无外部资源依赖</footer></main><script>
 const $=id=>document.getElementById(id), R=Math.PI/180, k=2/Math.sqrt(3);let timer=null;function calc(v){let a=(60-v)*R,b=v*R,F=k*Math.cos(a),T=k*Math.cos(b);return {a,b,F,T,A:Math.abs(1-T),C:F*Math.cos(b)}}const colors=['#15803d','#2563eb','#b45309','#7c3aed'],keys=['F','T','A','C'],X=v=>43+v*4.9,Y=v=>205-v*145;let chart='';for(let v=0;v<=1.21;v+=.2){chart+=`<path d="M43 ${Y(v)}H337" stroke="#e2e8f0"/><text x="35" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#64748b">${v.toFixed(1)}</text>`}for(let v=0;v<=60;v+=15){chart+=`<text x="${X(v)}" y="224" text-anchor="middle" font-size="11" fill="#64748b">${v}°</text>`}chart+='<path d="M43 25V205H337" fill="none" stroke="#64748b"/>';keys.forEach((key,i)=>{let d=Array.from({length:61},(_,v)=>(v?'L':'M')+X(v)+' '+Y(calc(v)[key])).join(' ');chart+=`<path d="${d}" fill="none" stroke="${colors[i]}" stroke-width="2.4"/>`});chart+='<path id="cursor" stroke="#64748b" stroke-dasharray="4 3"/>';keys.forEach((key,i)=>chart+=`<circle id="dot${key}" r="4" fill="${colors[i]}" stroke="white"/>`);$('chart').innerHTML=chart;function path(id,x,y,ex,ey){$(id).setAttribute('d',`M${x} ${y}L${ex} ${ey}`)}function pos(id,x,y){$(id).setAttribute('x',x);$(id).setAttribute('y',y)}function draw(){let v=Number($('slider').value),{a,b,F,T,A,C}=calc(v);$('angle').textContent=`α = ${60-v}°`;$('beta').textContent=`β = ${v}°`;let x=198+92*Math.cos(a),y=72+92*Math.sin(a);path('rope',198,72,x,y);$('ball').setAttribute('cx',x);$('ball').setAttribute('cy',y);pos('ballLabel',x-4,y+23);let ex=x+46*F*Math.cos(b),ey=y-46*F*Math.sin(b);path('forceScene',x,y,ex,ey);pos('forceLabel',ex+3,ey-5);let tx=180-100*T*Math.cos(a),ty=135-100*T*Math.sin(a),fx=180+100*F*Math.cos(b),fy=135-100*F*Math.sin(b);path('tv',180,135,tx,ty);path('fv',180,135,fx,fy);pos('tl',tx-15,ty-8);pos('fl',fx+7,fy-7);let q=39;$('arc').setAttribute('d',`M${180-q*Math.cos(a)} ${135-q*Math.sin(a)} A${q} ${q} 0 0 1 ${180+q*Math.cos(b)} ${135-q*Math.sin(b)}`);let mid=(120-(60-v))*R;pos('arcLabel',180+56*Math.cos(mid),135-56*Math.sin(mid));let values={F,T,A,C};keys.forEach(key=>{$(key).textContent=values[key].toFixed(3)+' mg';$('dot'+key).setAttribute('cx',X(v));$('dot'+key).setAttribute('cy',Y(values[key]))});path('cursor',X(v),25,X(v),205);$('direction').textContent=Math.abs(T-1)<1e-9?'摩擦力为零':T>1?'方向：沿斜面向下':'方向：沿斜面向上'}function stop(){clearInterval(timer);timer=null;$('play').textContent='自动演示'}$('slider').addEventListener('input',()=>{stop();draw()});$('reset').onclick=()=>{stop();$('slider').value=0;draw()};$('play').onclick=()=>{if(timer){stop();return}if(+$('slider').value===60)$('slider').value=0;draw();$('play').textContent='暂停';timer=setInterval(()=>{let v=+$('slider').value;if(v>=60){stop();return}$('slider').value=v+1;draw()},100)};draw();</script></body></html>
